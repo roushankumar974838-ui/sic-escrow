@@ -1,0 +1,12 @@
+import assert from 'node:assert/strict';
+import {snapshot,decode} from './rpc.mjs';
+const words = [1n,0n,1234567n,1797694408n,0n,0n,50n,1n,99n,0n,0n];
+const task = decode(9,'0x'+words.map(x=>x.toString(16).padStart(64,'0')).join(''));
+assert.equal(task.amount,'1.234567');
+assert.equal(task.worker,'Unassigned');
+assert.equal(task.status,'Open');
+assert.equal(task.deadline,1797694408000);
+assert.throws(()=>decode(1,'0x'));
+const {tasks,block} = await snapshot(process.argv[2] || 'https://mainnet.base.org');
+for (const id of [1,2,3,4]) assert.equal(tasks.find(t=>t.id===id)?.status,'Accepted');
+console.log('Verified tasks 1–4 at Base block',block);

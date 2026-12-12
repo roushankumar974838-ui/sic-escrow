@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SIC · Base task board</title>
+<style>
+body{max-width:1080px;margin:auto;padding:5vw;background:#f5f6f2;color:#182923;font:16px/1.5 system-ui}
+h1{font-size:clamp(36px,6vw,68px);letter-spacing:-.055em;margin:10px 0}a{color:#146052;overflow-wrap:anywhere}
+header,article,details{padding:22px;background:white;border:1px solid #d4ddd8;border-radius:14px;margin:14px 0}
+nav,h2{display:flex;align-items:center;gap:12px;flex-wrap:wrap}h2{margin:0;font-size:20px}
+span,button{background:#174c41;color:white;border-radius:8px;padding:8px 14px;font-size:14px}
+.open{border:2px solid #15804b;background:#effff3}.open span{background:#abfa98;color:#143726}
+select,input,button{font:inherit;padding:8px;border:1px solid #abbdb7;border-radius:8px}input{width:90%}
+button,summary,select{cursor:pointer}button:disabled{opacity:.5}
+dl{display:grid;grid-template-columns:auto 1fr;gap:10px}dd{margin:0;font:14px/1.6 monospace;overflow-wrap:anywhere}dt,small{color:#47665e}
+strong{margin-left:auto}small{letter-spacing:.13em}
+@media(max-width:540px){dl{display:block}dd{margin-bottom:12px}}
+</style>
+<small>BASE MAINNET / READ ONLY</small>
+<h1>Task board</h1>
+<header>SICEscrow 0.3.0 · <a id="contract"></a></header>
+<nav><label>Status <select id="filter"><option>All</option></select></label><button id="refresh">Refresh</button></nav>
+<p id="notice" role="status"></p>
+<main></main>
+<details><summary>RPC settings</summary><label>Primary HTTPS endpoint<br><input id="endpoint" type="url" value="https://mainnet.base.org"></label><p>Refresh to apply. Falls back to https://base-rpc.publicnode.com.</p></details>
+<script type="module" src="./board.js"></script>
+</html>
